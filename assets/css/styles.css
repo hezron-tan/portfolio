@@ -31,6 +31,26 @@ html {
   scroll-padding-top: 3.25em;
   box-sizing: border-box;
   background: var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--surface);
+}
+
+html::-webkit-scrollbar {
+  width: 0.55rem;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dark);
 }
 
 *, *::before, *::after {
@@ -968,7 +988,7 @@ section {
   border-radius: 999px;
   font-size: 0.8rem;
   background: rgba(51, 161, 234, 0.18);
-  color: var(--accent-dark);
+  color: var(--text-strong);
 }
 
 .project-card a {
@@ -1017,7 +1037,7 @@ html:has(.project-modal[open]) {
   overflow: hidden;
 }
 
-.project-modal article {
+.project-modal > article {
   padding: 1.8rem;
   max-height: calc(100vh - 3rem);
   max-height: calc(100dvh - 3rem);
@@ -1027,6 +1047,31 @@ html:has(.project-modal[open]) {
   border: solid 2px var(--border);
   border-radius: 1rem;
   background: var(--surface-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--surface);
+}
+
+.project-modal > article::-webkit-scrollbar,
+.project-modal::-webkit-scrollbar {
+  width: 0.55rem;
+}
+
+.project-modal > article::-webkit-scrollbar-track,
+.project-modal::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.project-modal > article::-webkit-scrollbar-thumb,
+.project-modal::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+.project-modal > article::-webkit-scrollbar-thumb:hover,
+.project-modal::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dark);
 }
 
 .project-modal-header {
@@ -1082,7 +1127,7 @@ html:has(.project-modal[open]) {
     overflow: hidden;
   }
 
-  .project-modal article {
+  .project-modal > article {
     max-height: calc(100vh - 1.5rem);
     max-height: calc(100dvh - 1.5rem);
     padding: 1.25rem;
@@ -1564,9 +1609,11 @@ textarea:focus {
     margin: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--surface);
   }
 
-  .project-modal article {
+  .project-modal > article {
     min-height: 100%;
     max-height: none;
     overflow: visible;
